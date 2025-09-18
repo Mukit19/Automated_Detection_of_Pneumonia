@@ -1,0 +1,107 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+<head>
+    <style>
+        body {
+            background-color: rgb(176, 228, 237);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+    
+        .xd {
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+        }
+    
+        h1 {
+            font-size: 2em;
+            color: #333;
+        }
+    
+        img {
+            margin-top: 20px;
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+    
+        p {
+            font-size: 1.2em;
+            margin-top: 20px;
+            color: #333;
+        }
+
+        .test-again {
+            position: fixed;
+            bottom: 10px;
+            left: 10px;
+            text-decoration: none;
+            color: #fff;
+            background-color: #007bff;
+            padding: 10px 15px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+        }
+
+        .test-again .back-icon {
+            margin-right: 5px;
+        }
+        h2 {
+            font-family: 'Times New Roman', Times, serif; /* Stylish font */
+            color: #333; /* Dark gray color for text */
+            text-align: center; /* Center-align the text */
+            margin: 2px black;
+            border: 2px black;
+        }
+        li {
+            margin-bottom: 10px; /* Add some spacing between list items */
+        }
+        ul {
+            width: 350px; /* Set width for the list */
+            height: 350px; /* Set height for the list */
+            margin: 0 auto; /* Center the list horizontally */
+            background-color: rgb(176, 228, 237);
+            padding: 20px; /* Add padding inside the list */
+        }
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title >Pneumonia Detection</title>
+</head>
+<body>
+    <div class="xd">
+        <h1>Pneumonia Detection</h1>
+        <br><br><br>
+        {% load static %}
+        <img style="margin-top: 280px;" src="{% static img_pth %}" alt="Uploaded Image" height="250" width="400">
+        <h1>Prediction: {{ label }}</h1>
+        {% if conf != 0 %}
+        <h1>Accuracy: {{ conf }}%</h1>
+        <h2>Precautions:</h2>
+            <ul>
+                <li>Follow Medical Advice: Always adhere to the treatment plan prescribed by your healthcare provider. Take all medications as directed, including antibiotics if they're prescribed.</li>
+                <li>Rest: Allow your body to rest as much as possible. Avoid strenuous activities and get plenty of sleep to help your body recover.</li>
+                <li>Stay Hydrated: Drink plenty of fluids, such as water, herbal tea, or clear broths, to prevent dehydration and help loosen mucus.</li>
+                <li>Avoid Smoke and Irritants: Stay away from cigarette smoke, air pollution, and other respiratory irritants that can worsen symptoms.</li>
+            </ul>
+        {% endif %}
+    </div>
+
+    <a href="/" class="test-again">
+        <span class="back-icon">↩</span> Test Again
+    </a>
+</body>
+</html>

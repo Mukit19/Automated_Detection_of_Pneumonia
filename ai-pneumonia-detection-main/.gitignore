@@ -1,0 +1,20 @@
+# Ignore Python virtual environment
+venv/
+PneumoniaFRONTEND/pneumoniaUI/venv/
+
+# Ignore model weights
+*.pth
+
+# Ignore Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Ignore system files
+*.log
+.DS_Store
+
+# Ignore dataset if large
+Dataset/
+
+# Ignore compiled Python files
+__pycache__/
+*.pyc
